@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#c9a26d;--dark:#1f2937}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',sans-serif;background:#f8f5f2;color:#333}
+    h1,h2{font-family:'Playfair Display',serif}
+
+    /* ENVELOPE */
+    .envelope-wrap{position:fixed;inset:0;background:#111;display:flex;align-items:center;justify-content:center;z-index:9999}
+    .envelope{width:320px;height:200px;background:#e5e7eb;position:relative;cursor:pointer;border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+    .flap{position:absolute;top:0;left:0;width:100%;height:100px;background:#d1d5db;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.8s}
+    .letter{position:absolute;inset:10px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:.6s}
+    .open .flap{transform:rotateX(180deg)}
+    .open .letter{opacity:1;transform:translateY(0)}
+
+    /* HERO VIDEO */
+    .hero{position:relative;height:100vh;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5)}
+    .hero .content{position:relative;z-index:1}
+    .btn{display:inline-block;margin-top:20px;padding:12px 28px;background:var(--gold);color:#fff;border-radius:30px;text-decoration:none}
+
+    .section{padding:60px 20px;text-align:center}
+    .card{max-width:520px;margin:auto;background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+
+    .countdown{margin-top:15px;font-weight:500}
+
+    iframe{width:100%;height:250px;border:0;border-radius:12px;margin-top:15px}
+
+    /* GALLERY */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:900px;margin:auto}
+    .gallery img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+
+    /* RSVP */
+    form{display:flex;flex-direction:column;gap:10px;margin-top:15px}
+    input,select,textarea{padding:10px;border-radius:8px;border:1px solid #ccc}
+    button{background:var(--gold);color:#fff;border:none;padding:12px;border-radius:20px}
+
+    audio{display:none}
+  </style>
+</head>
+<body>
+
+<!-- ENVELOPE OPEN -->
+<div class="envelope-wrap" id="envelopeWrap">
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="letter">Buka Undangan</div>
+  </div>
+</div>
+
+<!-- HERO VIDEO -->
+<section class="hero">
+  <video autoplay muted loop>
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+  </video>
+  <div class="content">
+    <h2>The Wedding Of</h2>
+    <h1>Muhammad Wildan Ishlahi</h1>
+    <h2>&</h2>
+    <h1>Fatmawati Nur Cahyani</h1>
+    <p>20 April 2026</p>
+    <a href="#detail" class="btn">Lihat Detail</a>
+  </div>
+</section>
+
+<!-- DETAIL -->
+<section class="section" id="detail">
+  <div class="card">
+    <h1>Akad & Resepsi</h1>
+    <p>Senin, 20 April 2026</p>
+    <p>09:00 WIB</p>
+    <p>Surabaya</p>
+    <div class="countdown" id="countdown"></div>
+    <iframe src="https://maps.google.com/maps?q=Surabaya&output=embed"></iframe>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section">
+  <h1>Our Moments</h1>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552">
+    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486">
+    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc">
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="section">
+  <div class="card">
+    <h1>Konfirmasi Kehadiran</h1>
+    <form onsubmit="kirimWA(event)">
+      <input type="text" id="nama" placeholder="Nama" required>
+      <select id="hadir">
+        <option>Hadir</option>
+        <option>Tidak Hadir</option>
+      </select>
+      <textarea id="pesan" placeholder="Ucapan"></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+  function openEnvelope(){
+    document.querySelector('.envelope').classList.add('open');
+    setTimeout(()=>{
+      document.getElementById('envelopeWrap').style.display='none';
+    },1200);
+  }
+
+  const targetDate=new Date("April 20, 2026 09:00:00").getTime();
+  setInterval(()=>{
+    const now=new Date().getTime();
+    const d=targetDate-now;
+    const days=Math.floor(d/(1000*60*60*24));
+    const hours=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+    const minutes=Math.floor((d%(1000*60*60))/(1000*60));
+    const seconds=Math.floor((d%(1000*60))/1000);
+    document.getElementById('countdown').innerHTML=`${days} Hari ${hours} Jam ${minutes} Menit ${seconds} Detik`;
+  },1000);
+
+  function kirimWA(e){
+    e.preventDefault();
+    const nama=document.getElementById('nama').value;
+    const hadir=document.getElementById('hadir').value;
+    const pesan=document.getElementById('pesan').value;
+    const text=`Konfirmasi Undangan:%0ANama: ${nama}%0AKehadiran: ${hadir}%0APesan: ${pesan}`;
+    window.open(`https://wa.me/?text=${text}`,'_blank');
+  }
+</script>
+
+</body>
+</html>
